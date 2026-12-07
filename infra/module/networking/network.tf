@@ -27,7 +27,7 @@ resource "aws_nat_gateway" "nat" {
     
    count = var.neednatgateway? var.need_single_nat_gateway? 1:length(var.private_subnet):0
    allocation_id = aws_eip.eip[count.index]
-   subnet_id = aws_subnet.private_subnet[count.index].subnet.id
+   subnet_id = aws_subnet.private_subnet[count.index].id
 }
 
 resource "aws_route_table" "private" {
