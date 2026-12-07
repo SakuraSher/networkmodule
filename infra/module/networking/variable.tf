@@ -43,7 +43,7 @@ variable "private_subnet" {
   validation {
     condition = (
         var.need_single_nat_gateway ||
-    length(var.public_subnet) == lenght(var.private_subnet))
+    length(var.public_subnet) == length(var.private_subnet))
     error_message = "When using multiple NAT Gateways, public and private subnet counts must be equal."
   }
   default = [ {
